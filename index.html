@@ -1,0 +1,100 @@
+<html>
+<head>
+    <title>Random Number Changer</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        #numberDisplay {
+            font-size: 120px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 30px 0;
+            cursor: pointer;
+            user-select: none;
+        }
+        #status {
+            font-size: 24px;
+            color: #666;
+            margin-top: 20px;
+        }
+        .running {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .stopped {
+            color: #f44336;
+            font-weight: bold;
+        }
+        #clickCount {
+            font-size: 18px;
+            color: #888;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Random Number Generator</h1>
+        <div id="numberDisplay">5</div>
+        <div id="status" class="running">🟢 Running - Click to stop</div>
+        <div id="clickCount">Clicks: 0</div>
+    </div>
+    <script>
+        var numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        var isRunning = true;
+        var interval;
+        var clickCount = 0;
+        window.onload = function() {
+            const numberDisplay = document.getElementById("numberDisplay");
+            const status = document.getElementById("status");
+            const clickCountDisplay = document.getElementById("clickCount");
+            function change() {
+                var randomIndex = Math.floor(Math.random() * numbers.length);
+                var randomNumber = numbers[randomIndex];
+                numberDisplay.textContent = randomNumber;
+            }
+            function toggleNumber() {
+                clickCount++;
+                clickCountDisplay.textContent = "Clicks: " + clickCount;
+                if (isRunning === true) {
+                    interval = setInterval(change, 100);
+                    isRunning = false;
+                    status.textContent = "🟢 Running - Click to stop";
+                    status.className = "running";
+                    numberDisplay.style.color = "#4CAF50";
+                }
+                else {
+                    clearInterval(interval);
+                    isRunning = true;
+                    status.textContent = "🔴 Stopped - Click to start";
+                    status.className = "stopped";
+                    numberDisplay.style.color = "#f44336";
+                }
+            }
+            numberDisplay.onclick = toggleNumber;
+            interval = setInterval(change, 100);
+            isRunning = false;
+        };
+    </script><br><hr><br>
+    <p style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', serif;">Thanks For viewing my project!</p><br><hr><br>
+    <h1>E M M A!!!</h1><hr>
+</body>
+</html>
